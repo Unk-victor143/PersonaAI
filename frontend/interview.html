@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PersonaAI - Interview Prep</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo-container">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2L2 22h20L12 2zm0 3.99L19.53 19H4.47L12 5.99zM13 16h-2v2h2v-2zm0-6h-2v4h2v-4z"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <h1>PersonaAI</h1>
+          <span>AI Digital Twin</span>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">
+          <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+          Dashboard
+        </a>
+        <a href="upload.html" class="nav-link">
+          <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+          Profile Builder
+        </a>
+        <a href="chat.html" class="nav-link">
+          <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+          Digital Twin Chat
+        </a>
+        <a href="interview.html" class="nav-link active">
+          <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          Interview Simulator
+        </a>
+        <a href="resume.html" class="nav-link">
+          <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+          Resume & Explainer
+        </a>
+        <a href="profile.html" class="nav-link">
+          <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          Advisory & Twin Profile
+        </a>
+        <a href="settings.html" class="nav-link">
+          <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          Settings
+        </a>
+      </nav>
+
+      <!-- Sidebar Status -->
+      <div class="profile-status-bar" id="profileStatusBar"></div>
+    </aside>
+
+    <!-- Main Dashboard Area -->
+    <main class="main-content">
+      <header class="main-header">
+        <div>
+          <h2 class="page-title">AI Interview Simulator</h2>
+          <p class="page-desc">Practice interview responses for HR, Technical, and Project rounds.</p>
+        </div>
+      </header>
+
+      <!-- Mode Selector -->
+      <div class="interview-config">
+        <button class="mode-selector active" data-mode="hr" onclick="selectMode('hr', this)">HR Round</button>
+        <button class="mode-selector" data-mode="technical" onclick="selectMode('technical', this)">Technical Round</button>
+        <button class="mode-selector" data-mode="project" onclick="selectMode('project', this)">Project Round</button>
+      </div>
+
+      <!-- Chat window -->
+      <div class="chat-window">
+        <div class="chat-log" id="chatLog">
+          <div class="msg system" id="introMsg">
+            <span class="role">Interviewer</span>
+            Select an interview round from above, then press 'Ask Question' to start.
+          </div>
+        </div>
+
+        <div class="chat-input-container">
+          <input type="text" id="userInput" class="form-control" placeholder="Type your answer to the interviewer..." autocomplete="off">
+          <button id="sendBtn" class="btn btn-primary" onclick="submitAnswer()">Submit Answer</button>
+          <button id="askBtn" class="btn btn-secondary" onclick="generateQuestion()">Ask Question</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+  <script>
+    let activeMode = "hr";
+    let currentQuestion = "";
+    const chatLog = document.getElementById("chatLog");
+    const userInput = document.getElementById("userInput");
+
+    const sampleQuestions = {
+      hr: [
+        "Why should we hire you?",
+        "What are your key strengths and weaknesses?",
+        "Where do you see yourself in five years?"
+      ],
+      technical: [
+        "Explain the difference between synchronous and asynchronous processes in Javascript.",
+        "What is CORS and how do you configure it in FastAPI?",
+        "Explain basic Prompt engineering strategies for structuring LLM outputs."
+      ],
+      project: [
+        "What was the most challenging project you worked on and how did you resolve it?",
+        "Detail the database schema or architecture of a project you built.",
+        "How would you improve the scalability of your portfolio web app?"
+      ]
+    };
+
+    function selectMode(mode, btn) {
+      activeMode = mode;
+      document.querySelectorAll(".mode-selector").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      
+      const div = document.createElement("div");
+      div.className = "msg system";
+      div.innerHTML = `<span class="role">System</span>Changed mode to: **${mode.toUpperCase()} round**. Click 'Ask Question' to fetch a prompt.`;
+      chatLog.appendChild(div);
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }
+
+    function generateQuestion() {
+      const questionsList = sampleQuestions[activeMode];
+      const randIndex = Math.floor(Math.random() * questionsList.length);
+      currentQuestion = questionsList[randIndex];
+
+      const div = document.createElement("div");
+      div.className = "msg ai";
+      div.innerHTML = `<span class="role">Interviewer (${activeMode.toUpperCase()})</span>${currentQuestion}`;
+      chatLog.appendChild(div);
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }
+
+    async function submitAnswer() {
+      const ansText = userInput.value.trim();
+      if (!ansText || !currentQuestion) return;
+
+      const divAns = document.createElement("div");
+      divAns.className = "msg user";
+      divAns.innerHTML = `<span class="role">Candidate</span>${ansText}`;
+      chatLog.appendChild(divAns);
+      userInput.value = "";
+      chatLog.scrollTop = chatLog.scrollHeight;
+
+      if (!state.profileId) {
+        const divSystem = document.createElement("div");
+        divSystem.className = "msg system";
+        divSystem.innerHTML = `<span class="role">System</span>Load documents in profile builder to verify answers against your profile.`;
+        chatLog.appendChild(divSystem);
+        return;
+      }
+
+      if (state.isSimulatorMode) {
+        setTimeout(() => {
+          const divFB = document.createElement("div");
+          divFB.className = "msg ai";
+          divFB.innerHTML = `
+            <span class="role">Feedback Copilot</span>
+            <strong>Confidence Score:</strong> 85/100<br><br>
+            <strong>Critique:</strong> Good structure. Highlighted technical terminology properly.<br><br>
+            <strong>Suggested response:</strong> "I developed several web structures using HTML, CSS and JS. I resolved scalability bottlenecks by adding server caching policies..."
+          `;
+          chatLog.appendChild(divFB);
+          chatLog.scrollTop = chatLog.scrollHeight;
+        }, 1000);
+        return;
+      }
+
+      const loadingDiv = document.createElement("div");
+      loadingDiv.className = "msg ai";
+      loadingDiv.innerHTML = `<span class="role">Interviewer</span>Analyzing answer...`;
+      chatLog.appendChild(loadingDiv);
+      chatLog.scrollTop = chatLog.scrollHeight;
+
+      try {
+        const formData = new FormData();
+        formData.append("profile_id", state.profileId);
+        formData.append("mode", activeMode);
+        formData.append("question", `Question was: ${currentQuestion}. User answer: ${ansText}. Evaluate this response, provide a confidence score, critique, and structured feedback.`);
+
+        const res = await fetch(`${API_BASE}/interview`, {
+          method: "POST",
+          body: formData
+        });
+        loadingDiv.remove();
+        if (!res.ok) throw new Error(await res.text());
+        const data = await res.json();
+
+        const divRes = document.createElement("div");
+        divRes.className = "msg ai";
+        divRes.innerHTML = `<span class="role">Interviewer Feedback</span>${formatResponseText(data.reply)}`;
+        chatLog.appendChild(divRes);
+        chatLog.scrollTop = chatLog.scrollHeight;
+      } catch (err) {
+        loadingDiv.remove();
+        const errDiv = document.createElement("div");
+        errDiv.className = "msg system";
+        errDiv.innerHTML = `<span class="role">System</span>Error: ${err.message}. Entering local review.`;
+        chatLog.appendChild(errDiv);
+      }
+    }
+  </script>
+</body>
+</html>

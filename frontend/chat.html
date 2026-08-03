@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PersonaAI - Digital Twin Chat</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo-container">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2L2 22h20L12 2zm0 3.99L19.53 19H4.47L12 5.99zM13 16h-2v2h2v-2zm0-6h-2v4h2v-4z"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <h1>PersonaAI</h1>
+          <span>AI Digital Twin</span>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">
+          <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+          Dashboard
+        </a>
+        <a href="upload.html" class="nav-link">
+          <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+          Profile Builder
+        </a>
+        <a href="chat.html" class="nav-link active">
+          <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+          Digital Twin Chat
+        </a>
+        <a href="interview.html" class="nav-link">
+          <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          Interview Simulator
+        </a>
+        <a href="resume.html" class="nav-link">
+          <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+          Resume & Explainer
+        </a>
+        <a href="profile.html" class="nav-link">
+          <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          Advisory & Twin Profile
+        </a>
+        <a href="settings.html" class="nav-link">
+          <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          Settings
+        </a>
+      </nav>
+
+      <!-- Sidebar Status -->
+      <div class="profile-status-bar" id="profileStatusBar"></div>
+    </aside>
+
+    <!-- Main Dashboard Area -->
+    <main class="main-content">
+      <header class="main-header">
+        <div>
+          <h2 class="page-title">Digital Twin Chat</h2>
+          <p class="page-desc">Ask questions to the AI Twin regarding career highlights, projects, or self-introductions.</p>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button id="btnHRIntro" class="btn btn-secondary" style="padding:6px 12px; font-size:0.8rem;">HR Intro</button>
+          <button id="btnTechIntro" class="btn btn-secondary" style="padding:6px 12px; font-size:0.8rem;">Tech Intro</button>
+        </div>
+      </header>
+
+      <!-- Chat Area -->
+      <div class="chat-window">
+        <div class="chat-log" id="chatLog">
+          <div class="msg system">
+            <span class="role">System</span>
+            Welcome to PersonaAI Chat. Ask me: "Tell me about yourself" or query details from the uploaded documents.
+          </div>
+        </div>
+
+        <div class="chat-input-container">
+          <input type="text" id="userInput" class="form-control" placeholder="Ask your AI Twin a question..." autocomplete="off">
+          <button id="sendBtn" class="btn btn-primary">Send</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+  <script>
+    const userInput = document.getElementById("userInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const chatLog = document.getElementById("chatLog");
+    const btnHRIntro = document.getElementById("btnHRIntro");
+    const btnTechIntro = document.getElementById("btnTechIntro");
+
+    function appendMessage(role, text) {
+      const div = document.createElement("div");
+      div.className = `msg ${role}`;
+      let roleLabel = role === "ai" ? "VICTOR AI" : role;
+      div.innerHTML = `<span class="role">${roleLabel}</span><div>${formatResponseText(text)}</div>`;
+      chatLog.appendChild(div);
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }
+
+    async function handleSend(customText = "") {
+      const text = customText || userInput.value.trim();
+      if (!text) return;
+      if (!state.profileId) {
+        appendMessage("system", "Please upload documents first in the Profile Builder.");
+        return;
+      }
+
+      if (!customText) {
+        appendMessage("user", text);
+        userInput.value = "";
+      }
+
+      if (state.isSimulatorMode) {
+        appendMessage("ai", "Analyzing local profile... [Simulator Fallback]");
+        setTimeout(() => {
+          let reply = "Local Simulator Answer: Based on your documents, the profile contains technical qualifications relevant to your query.";
+          if (text.toLowerCase().includes("introduce") || text.toLowerCase().includes("tell me about yourself")) {
+            reply = "Hello! I am the AI Twin. I hold skills in frontend development, Python scripting, and system engineering. I enjoy developing high-performance interface widgets and modular backend routes.";
+          }
+          appendMessage("ai", reply);
+        }, 800);
+        return;
+      }
+
+      const loadingDiv = document.createElement("div");
+      loadingDiv.className = "msg ai";
+      loadingDiv.innerHTML = `<span class="role">VICTOR AI</span>Thinking...`;
+      chatLog.appendChild(loadingDiv);
+      chatLog.scrollTop = chatLog.scrollHeight;
+
+      try {
+        const formData = new FormData();
+        formData.append("profile_id", state.profileId);
+        formData.append("message", text);
+
+        const res = await fetch(`${API_BASE}/chat`, {
+          method: "POST",
+          body: formData
+        });
+        loadingDiv.remove();
+        if (!res.ok) throw new Error(await res.text());
+        const data = await res.json();
+        appendMessage("ai", data.reply);
+      } catch (err) {
+        loadingDiv.remove();
+        appendMessage("system", "Error: " + err.message + ". Falling back to local twin simulation.");
+        state.isSimulatorMode = true;
+        saveState();
+        handleSend(text);
+      }
+    }
+
+    sendBtn.addEventListener("click", () => handleSend());
+    userInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") handleSend();
+    });
+    
+    btnHRIntro.addEventListener("click", () => {
+      appendMessage("user", "Give me an HR Self Introduction");
+      handleSend("Give me an HR self introduction");
+    });
+    btnTechIntro.addEventListener("click", () => {
+      appendMessage("user", "Give me a Technical Self Introduction");
+      handleSend("Give me a technical self introduction");
+    });
+  </script>
+</body>
+</html>
